@@ -1,4 +1,4 @@
-# systemfonts (development version)
+# systemfonts 1.3.5
 
 * Fix an issue with the URL probing Google Font connectivity
 

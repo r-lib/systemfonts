@@ -1,1 +1,1 @@
-Fix UBSAN issue reported by CRAN
+Fix issue with google fonts url
