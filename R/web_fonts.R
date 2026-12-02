@@ -192,7 +192,7 @@ get_from_font_squirrel <- function(family, dir = "~/fonts") {
 # attempting a download. Each URL is one the corresponding `get_from_*()`
 # function will contact anyway.
 repo_probe_urls <- c(
-  "google fonts" = "https://fonts.googleapis.com/css2?family=sans",
+  "google fonts" = "https://fonts.googleapis.com/css2?family=Roboto",
   "font squirrel" = "https://www.fontsquirrel.com/api/fontlist/all",
   "font library" = "https://fontlibrary.org"
 )
