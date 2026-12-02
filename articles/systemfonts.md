@@ -92,10 +92,8 @@ helpers to diagnose the problem:
 ``` r
 
 systemfonts::match_fonts("Spectral", weight = "bold")
-#>                                                            path index
-#> 1 /usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf     0
-#>   features variations
-#> 1
+#>                               path index features variations
+#> 1 /tmp/Rtmp17al8D/Spectral-700.ttf     0
 systemfonts::font_fallback("🎉", family = "Spectral", weight = "bold")
 #>                                                path index
 #> 1 /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf     0
@@ -222,10 +220,7 @@ plotting will still succeed.
 ``` r
 
 systemfonts::require_font("Rubik Distressed", fallback = "serif")
-#> Cannot reach Google Fonts. Skipping...
-#> Trying Font Squirrel...Not found.
-#> Trying Font Library...Not found.
-#> Required font: `Rubik Distressed`, is not available on the system. Adding alias to `serif`
+#> Trying Google Fonts... Found! Downloading font to /tmp/Rtmp17al8D
 
 grid::grid.text(
   "There are no bad fonts\nonly bad text",
@@ -261,9 +256,6 @@ URLs for import statements and can provide them in a variety of formats:
 systemfonts::fonts_as_import("Barrio")
 #> [1] "https://fonts.bunny.net/css2?family=Barrio&display=swap"
 systemfonts::fonts_as_import("Rubik Distressed", type = "link")
-#> Warning in systemfonts::fonts_as_import("Rubik Distressed", type =
-#> "link"): An import URL for Rubik Distressed could be made but the font
-#> could not be made avialable on the system
 #> [1] "<link rel=\"stylesheet\" href=\"https://fonts.bunny.net/css2?family=Rubik+Distressed&display=swap\"/>"
 ```
 
@@ -319,7 +311,7 @@ svg()
 #>   </clipPath>
 #> </defs>
 #> <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
-#> <text x='360.00' y='292.35' text-anchor='middle' style='font-size: 12.00px; font-family: "Barrio";' textLength='48.12px' lengthAdjust='spacingAndGlyphs'>Example</text>
+#> <text x='360.00' y='292.32' text-anchor='middle' style='font-size: 12.00px; font-family: "Barrio";' textLength='48.12px' lengthAdjust='spacingAndGlyphs'>Example</text>
 #> </g>
 #> </g>
 #> </svg>

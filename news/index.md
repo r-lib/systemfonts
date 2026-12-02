@@ -1,5 +1,9 @@
 # Changelog
 
+## systemfonts (development version)
+
+- Fix an issue with the URL probing Google Font connectivity
+
 ## systemfonts 1.3.4
 
 CRAN release: 2026-11-21
