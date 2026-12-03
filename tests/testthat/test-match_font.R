@@ -175,8 +175,8 @@ test_that("Linux math alias falls back to resolved symbol font when math fonts a
     sf_dejavu.ttf = list(family = "DejaVu Sans")
   ))
 
-  expect_equal(basename(match_fonts("symbol")$path), "sf_dejavu.ttf")
   expect_equal(basename(match_fonts("math")$path), "sf_dejavu.ttf")
+  expect_equal(basename(match_fonts("symbol")$path), "sf_dejavu.ttf")
 })
 
 test_that("Linux symbol and math aliases fall back to unfont when no fonts exist", {
@@ -199,12 +199,28 @@ test_that("Linux symbol and math aliases fall back to unfont when no fonts exist
 test_that("Linux preferred alias cache updates with local fonts", {
   skip_on_os(c("windows", "mac"))
 
+  candidates <- c("DejaVu Sans", "OpenSymbol", "Symbola")
   sf <- system_fonts()
-  sf <- sf[sf$weight == "normal" & !sf$italic, , drop = FALSE]
-  idx <- match(c("DejaVu Sans", "OpenSymbol", "Symbola"), sf$family)
+  sf <- sf[
+    tolower(sf$family) %in% tolower(candidates) & file.exists(sf$path),
+    ,
+    drop = FALSE
+  ]
+  skip_if(nrow(sf) == 0L, "No preferred symbol font installed on system")
+  # Verify with FreeType (used by add_fonts()), since Linux system_fonts()
+  # reports oblique faces as italic = FALSE while FreeType marks them italic
+  fi <- font_info(path = sf$path, index = sf$index)
+  fi <- fi[
+    tolower(fi$family) %in% tolower(candidates) &
+      fi$weight %in% "normal" &
+      !fi$italic,
+    ,
+    drop = FALSE
+  ]
+  idx <- match(tolower(candidates), tolower(fi$family))
   idx <- idx[!is.na(idx)]
   skip_if(length(idx) == 0L, "No preferred symbol font installed on system")
-  sym_path <- sf$path[idx[1L]]
+  sym_path <- fi$path[idx[1L]]
 
   local_fontconfig(list(
     sf_sans.ttf = list(family = "Test Sans"),
@@ -212,13 +228,19 @@ test_that("Linux preferred alias cache updates with local fonts", {
   ))
 
   expect_equal(basename(match_fonts("symbol")$path), "sf_stdsym.ttf")
+  expect_equal(basename(match_fonts("math")$path), "sf_stdsym.ttf")
 
   add_fonts(sym_path)
   expect_equal(
     normalizePath(match_fonts("symbol")$path),
     normalizePath(sym_path)
   )
+  expect_equal(
+    normalizePath(match_fonts("math")$path),
+    normalizePath(sym_path)
+  )
 
   suppressMessages(clear_local_fonts())
   expect_equal(basename(match_fonts("symbol")$path), "sf_stdsym.ttf")
+  expect_equal(basename(match_fonts("math")$path), "sf_stdsym.ttf")
 })

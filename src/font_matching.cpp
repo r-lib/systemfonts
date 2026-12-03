@@ -49,6 +49,10 @@ static const char* cached_symbol_font = nullptr;
 // font instead of returning NULL when a requested family is absent.
 static const char* find_preferred_font(const char* const* candidates) {
   for (int i = 0; candidates[i] != nullptr; ++i) {
+    // Local matching requires an exact weight hit (no closest-weight fallback),
+    // so require normal weight locally; fontconfig FcFontMatch ranks closest
+    // faces within a family, while FcFontList filters strictly, so leave
+    // weight/width unconstrained when probing fontconfig.
     FontDescriptor local_desc(candidates[i], false, FontWeightNormal, FontWidthUndefined);
     std::unique_ptr<FontDescriptor> local_loc(match_local_fonts(&local_desc));
     if (local_loc) {
