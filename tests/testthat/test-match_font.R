@@ -201,22 +201,15 @@ test_that("Linux preferred alias cache updates with local fonts", {
 
   candidates <- c("DejaVu Sans", "OpenSymbol", "Symbola")
   sf <- system_fonts()
-  sf <- sf[
-    tolower(sf$family) %in% tolower(candidates) & file.exists(sf$path),
-    ,
-    drop = FALSE
-  ]
+  sf <- subset(sf, family %in% tolower(candidates) & file.exists(path))
   skip_if(nrow(sf) == 0L, "No preferred symbol font installed on system")
   # Verify with FreeType (used by add_fonts()), since Linux system_fonts()
   # reports oblique faces as italic = FALSE while FreeType marks them italic
   fi <- font_info(path = sf$path, index = sf$index)
-  fi <- fi[
-    tolower(fi$family) %in% tolower(candidates) &
-      fi$weight %in% "normal" &
-      !fi$italic,
-    ,
-    drop = FALSE
-  ]
+  fi <- subset(
+    fi,
+    tolower(family) %in% tolower(candidates) & weight %in% "normal" & !italic
+  )
   idx <- match(tolower(candidates), tolower(fi$family))
   idx <- idx[!is.na(idx)]
   skip_if(length(idx) == 0L, "No preferred symbol font installed on system")
