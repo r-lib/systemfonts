@@ -9,10 +9,10 @@ test_that("glyph_raster() writes nativeRaster pixels in row-major order", {
 
   # R's nativeRaster layout is row-major (top row first)
   m <- matrix(as.integer(r) != 0L, nrow(r), ncol(r), byrow = TRUE)
-  expect_true(all(m[1L, ]))
-  expect_true(all(m[nrow(m), ]))
-  expect_true(all(m[, 1L]))
-  expect_true(all(m[, ncol(m)]))
+  expect_all_true(m[1L, ])
+  expect_all_true(m[nrow(m), ])
+  expect_all_true(m[, 1L])
+  expect_all_true(m[, ncol(m)])
   expect_false(m[nrow(m) %/% 2L, ncol(m) %/% 2L])
 })
 
