@@ -51,6 +51,8 @@ cpp11::writable::data_frame locate_fonts_c(cpp11::strings family,
 [[cpp11::register]]
 cpp11::writable::data_frame system_fonts_c();
 
+void reset_preferred_font_cache();
+
 [[cpp11::register]]
 void reset_font_cache_c();
 
