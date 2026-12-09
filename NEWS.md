@@ -1,5 +1,6 @@
 # systemfonts (development version)
 
+* `glyph_outline()` now loads outlines without hinting, so vector output keeps the font's fractional design coordinates.
 * Fix an issue with the URL probing Google Font connectivity
 
 # systemfonts 1.3.4
