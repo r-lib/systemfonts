@@ -1,7 +1,12 @@
 # Changelog
 
-## systemfonts (development version)
+## systemfonts 1.3.5
 
+CRAN release: 2026-12-03
+
+- [`glyph_outline()`](https://systemfonts.r-lib.org/reference/glyph_outline.md)
+  now loads outlines without hinting, so vector output keeps the font’s
+  fractional design coordinates.
 - Fix an issue with the URL probing Google Font connectivity
 
 ## systemfonts 1.3.4
