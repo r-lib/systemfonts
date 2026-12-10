@@ -204,7 +204,7 @@ cpp11::writable::data_frame get_glyph_outlines(cpp11::integers glyph, cpp11::str
     validate_variation(variations[i]);
     cache.set_axes(INTEGER(variations[i]["axis"]), INTEGER(variations[i]["value"]), Rf_xlength(variations[i]["axis"]));
 
-    if (!cache.load_glyph(glyph[i])) {
+    if (!cache.load_glyph(glyph[i], FT_LOAD_NO_HINTING)) {
       if (verbose) {
         cpp11::warning("Failed to load glyph %i in %s:%i with freetype error %i", glyph[i], std::string(path[i]).c_str(), index[i], cache.error_code);
       }
@@ -530,7 +530,7 @@ std::string get_glyph_path_impl(int glyph, double* t, bool* no_outline, const ch
     *no_outline = true;
     return "";
   }
-  if (!cache.load_glyph(glyph)) {
+  if (!cache.load_glyph(glyph, FT_LOAD_NO_HINTING)) {
     cpp11::warning("Failed to load glyph %i in %s:%i with freetype error %i", glyph, path, index, cache.error_code);
     return "";
   }
