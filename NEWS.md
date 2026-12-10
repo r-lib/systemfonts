@@ -2,10 +2,10 @@
 
 * `glyph_raster()` now writes pixels in the correct row-major order, fixing scrambled or transposed glyph bitmaps (#160, @MichaelChirico).
 * On Linux, the `"symbol"` and `"math"` aliases now correctly probe past the first preferred font candidate; previously any installed fontconfig font caused the first candidate to always be selected (#162, @MichaelChirico). The preferred-font cache is also invalidated when local fonts are added or cleared.
+* `glyph_outline()` now loads outlines without hinting, so vector output keeps the font's fractional design coordinates.
 
 # systemfonts 1.3.5
 
-* `glyph_outline()` now loads outlines without hinting, so vector output keeps the font's fractional design coordinates.
 * Fix an issue with the URL probing Google Font connectivity
 
 # systemfonts 1.3.4
