@@ -377,9 +377,9 @@ SEXP one_glyph_bitmap(int glyph, const char* path, int index, double size, doubl
   // are walked backwards from there
   ptrdiff_t offset = bitmap.pitch < 0 ? -(ptrdiff_t) bitmap.pitch * (bitmap.rows - 1) : 0;
   for (size_t j = 0; j < bitmap.rows; ++j) {
-    for (int k = 0; k < bitmap.width; ++k) {
-      // nativeRaster layout: h x w, column-major, first row is the top
-      size_t index = j + (size_t)k * bitmap.rows;
+    for (size_t k = 0; k < bitmap.width; ++k) {
+      // nativeRaster layout: h x w, row-major, first row is the top
+      size_t index = j * bitmap.width + k;
       switch (bitmap.pixel_mode) {
         case FT_PIXEL_MODE_GRAY: {
           if (buffer[offset + k] == 0) raster_p[index] = R_RGBA(0, 0, 0, 0);
