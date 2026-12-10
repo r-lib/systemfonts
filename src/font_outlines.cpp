@@ -204,7 +204,7 @@ cpp11::writable::data_frame get_glyph_outlines(cpp11::integers glyph, cpp11::str
     validate_variation(variations[i]);
     cache.set_axes(INTEGER(variations[i]["axis"]), INTEGER(variations[i]["value"]), Rf_xlength(variations[i]["axis"]));
 
-    if (!cache.load_glyph(glyph[i])) {
+    if (!cache.load_glyph(glyph[i], FT_LOAD_NO_HINTING)) {
       if (verbose) {
         cpp11::warning("Failed to load glyph %i in %s:%i with freetype error %i", glyph[i], std::string(path[i]).c_str(), index[i], cache.error_code);
       }
@@ -377,9 +377,9 @@ SEXP one_glyph_bitmap(int glyph, const char* path, int index, double size, doubl
   // are walked backwards from there
   ptrdiff_t offset = bitmap.pitch < 0 ? -(ptrdiff_t) bitmap.pitch * (bitmap.rows - 1) : 0;
   for (size_t j = 0; j < bitmap.rows; ++j) {
-    for (int k = 0; k < bitmap.width; ++k) {
-      // nativeRaster layout: h x w, column-major, first row is the top
-      size_t index = j + (size_t)k * bitmap.rows;
+    for (size_t k = 0; k < bitmap.width; ++k) {
+      // nativeRaster layout: h x w, row-major, first row is the top
+      size_t index = j * bitmap.width + k;
       switch (bitmap.pixel_mode) {
         case FT_PIXEL_MODE_GRAY: {
           if (buffer[offset + k] == 0) raster_p[index] = R_RGBA(0, 0, 0, 0);
@@ -530,7 +530,7 @@ std::string get_glyph_path_impl(int glyph, double* t, bool* no_outline, const ch
     *no_outline = true;
     return "";
   }
-  if (!cache.load_glyph(glyph)) {
+  if (!cache.load_glyph(glyph, FT_LOAD_NO_HINTING)) {
     cpp11::warning("Failed to load glyph %i in %s:%i with freetype error %i", glyph, path, index, cache.error_code);
     return "";
   }

@@ -1,4 +1,5 @@
 #include "font_local.h"
+#include "font_matching.h"
 #include "FontDescriptor.h"
 #include "Rinternals.h"
 #include "caches.h"
@@ -72,6 +73,7 @@ int add_local_fonts(cpp11::strings paths) {
 
   FontMap& font_map = get_font_map();
   font_map.clear();
+  reset_preferred_font_cache();
 
   return 0;
 }
@@ -84,4 +86,5 @@ void clear_local_fonts_c() {
   font_list.clear();
   FontMap& font_map = get_font_map();
   font_map.clear();
+  reset_preferred_font_cache();
 }
