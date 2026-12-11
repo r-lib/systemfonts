@@ -1,6 +1,8 @@
 # Changelog
 
-## systemfonts (development version)
+## systemfonts 1.3.6
+
+CRAN release: 2026-12-10
 
 - [`glyph_raster()`](https://systemfonts.r-lib.org/reference/glyph_raster.md)
   now writes pixels in the correct row-major order, fixing scrambled or
