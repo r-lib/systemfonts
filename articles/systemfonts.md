@@ -93,7 +93,7 @@ helpers to diagnose the problem:
 
 systemfonts::match_fonts("Spectral", weight = "bold")
 #>                               path index features variations
-#> 1 /tmp/RtmpOFMgRj/Spectral-700.ttf     0
+#> 1 /tmp/Rtmp66ms5u/Spectral-700.ttf     0
 systemfonts::font_fallback("🎉", family = "Spectral", weight = "bold")
 #>                                                path index
 #> 1 /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf     0
@@ -220,7 +220,7 @@ plotting will still succeed.
 ``` r
 
 systemfonts::require_font("Rubik Distressed", fallback = "serif")
-#> Trying Google Fonts... Found! Downloading font to /tmp/RtmpOFMgRj
+#> Trying Google Fonts... Found! Downloading font to /tmp/Rtmp66ms5u
 
 grid::grid.text(
   "There are no bad fonts\nonly bad text",
